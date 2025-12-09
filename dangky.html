@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Đăng ký</title>
+<style>
+body{margin:0;
+    font-family:Arial;
+    background:#eef4ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh}
+.container{background:white;
+    width:700px;
+    border-radius:20px;
+    display:flex;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+.left{width:45%;
+    background:#dfeaff;
+    border-radius:20px 0 0 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center}
+.right{width:55%;
+    padding:40px}
+input{width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-bottom:14px}
+.btn{width:100%;
+    padding:12px;
+    background:#4a60f4;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="left"></div>
+    <div class="right">
+        <h2>Start your journey</h2>
+
+        <input placeholder="Tên đăng nhập">
+        <input placeholder="Email">
+        <input type="password" placeholder="Mật khẩu">
+
+        <button class="btn" onclick="register()">Đăng ký</button>
+
+        <p style="margin-top:10px">
+            Đã có tài khoản?
+            <a href="dangnhap.html">Đăng nhập</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function register(){
+    location.href = "trangchu.html";
+}
+</script>
+
+</body>
+</html>
