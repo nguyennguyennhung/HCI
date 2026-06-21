@@ -1,0 +1,197 @@
+body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #e5ebf5;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    .navbar {
+        background: #fff;
+        padding: 14px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .logo-box {
+        display:flex;
+        gap:10px;
+        align-items:center;
+        font-weight:600;
+        font-size:17px;
+        flex:1;
+    }
+
+    .logo-circle {
+        width:36px;
+        height:36px;
+        border-radius:50%;
+        background:#e6e6e6;
+    }
+
+    .nav-links {
+        flex:2;
+        display:flex;
+        justify-content: space-between;
+        align-items:center;
+        font-weight:600;
+        font-size:15px;
+        position:relative;
+        margin:0 30px;
+    }
+
+    .nav-item {
+        cursor:pointer;
+        padding:4px 8px;
+        color:#000;
+        transition:opacity 0.15s ease;
+        position:relative;
+    }
+
+    .nav-item:hover { 
+        opacity:0.7;
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent; 
+    }
+
+    .active {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+    }
+
+
+    .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        min-width: 200px;
+        background:#fff;
+        border-radius:10px;
+        box-shadow:0 6px 20px rgba(3,10,18,0.08);
+        padding:6px 0;
+        display:none;
+        flex-direction:column;
+        z-index:200;
+    }
+
+    .dropdown-item {
+        padding:10px 14px;
+        font-size:14px;
+        color:#0b0b0b;
+        white-space:nowrap;
+        cursor:pointer;
+    }
+
+    .dropdown-item:hover { background:#f4f6fb; }
+
+    .user-profile-btn {
+        display:flex;
+        align-items:center;
+        padding:4px 12px 4px 4px;
+        border:none;
+        border-radius:20px;
+        background:#fff;
+        box-shadow:0 2px 4px rgba(0,0,0,0.05), inset 0 0 0 1px #eee;
+        cursor:pointer;
+        font-weight:500;
+        font-size:15px;
+        gap:8px;
+        color:#000;
+        transition:all 0.2s ease;
+        width:fit-content;
+    }
+
+    .user-avatar {
+        width:28px;
+        height:28px;
+        border-radius:50%;
+        background:#b8f1c4;
+    }
+
+    .user-profile-btn:active,
+    .user-profile-btn.active-state {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        color: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 0 0 1px transparent;
+        transform: translateY(1px);
+    }
+
+    /* ---------------- CONTENT ---------------- */
+    .container {
+        padding: 40px 60px;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+        font-size: 26px;
+    }
+
+    .class-card {
+        width: 260px;
+        background: #fff;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        margin-right: 20px;
+        margin-bottom: 20px;
+        display: inline-block;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .class-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .class-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .info-line {
+        margin: 4px 0;
+        font-size: 15px;
+    }
+
+    .add-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 22px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        color:#fff;
+        font-weight:600;
+        cursor:pointer;
+        border:none;
+        box-shadow:0 4px 12px rgba(4, 83, 244, 0.3);
+        transition: all 0.2s ease;
+    }
+
+    .add-btn:hover {
+        transform: translateY(-2px);
+        box-shadow:0 6px 16px rgba(4, 83, 244, 0.4);
+    }
+
+    .class-card input {
+        width:100%;
+        padding:10px;
+        border-radius:8px;
+        border:1px solid #000;
+        font-size:15px;
+        margin-top:8px;
+        box-sizing:border-box;
+    }

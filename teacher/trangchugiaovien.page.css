@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f8ff;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background: #fff;
+    padding: 14px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .logo-box {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font-weight:600;
+    font-size:17px;
+    flex:1;
+  }
+
+  .logo-circle { width:36px; height:36px; border-radius:50%; background:#e6e6e6; }
+
+  .nav-links {
+    flex:2;
+    display:flex;
+    justify-content: space-between;   /* DÃ€N Äá»€U */
+    align-items:center;
+    font-weight:600;
+    font-size:15px;
+    position:relative;
+    margin:0 30px;
+  }
+
+  .nav-item {
+    cursor:pointer;
+    color:#000;
+    transition:opacity .15s ease;
+    text-decoration:none;
+    padding:4px 8px;
+    position:relative;
+  }
+  .nav-item:hover { opacity:0.7; }
+
+  /* active gradient text */
+  .active {
+    background: linear-gradient(90deg, #0453F4, #F600FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+  }
+
+
+  /* --- USER PROFILE BUTTON STYLE --- */
+  .user-profile-btn {
+    display: flex;
+    
+    /* Button Styling */
+    border: none;
+    background: #fff; /* MÃ u tráº¯ng cho tráº¡ng thÃ¡i bÃ¬nh thÆ°á»ng */
+    padding: 4px 12px 4px 4px;
+    border-radius: 20px; /* Bo trÃ²n vá»«a pháº£i */
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), inset 0 0 0 1px #eee; /* Hiá»‡u á»©ng dáº­p ná»•i nháº¹ */
+    transition: all 0.2s ease;
+    width: fit-content;
+    
+    /* Ná»™i dung bÃªn trong */
+    align-items: center;
+    gap: 8px;
+    color: #000; /* MÃ u chá»¯ Ä‘en ban Ä‘áº§u */
+  }
+
+  /* Avatar trong button */
+  .user-avatar { 
+    width: 28px; 
+    height: 28px; 
+    border-radius: 50%; 
+    background: #b8f1c4; /* Giáº£ Ä‘á»‹nh mÃ u avatar */
+    /* Náº¿u cÃ³ áº£nh tháº­t, báº¡n cÃ³ thá»ƒ dÃ¹ng background-image */
+  }
+
+  /* Hiá»‡u á»©ng khi nháº¥n (active/click) */
+  .user-profile-btn:active,
+  .user-profile-btn.active-state { /* ThÃªm class active-state Ä‘á»ƒ dá»… kiá»ƒm soÃ¡t báº±ng JS */
+    background: linear-gradient(90deg, #0453F4, #F600FF); /* Gradient xanh tÃ­m */
+    color: #fff; /* Chá»¯ tráº¯ng */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 0 0 1px transparent; /* Giáº£m hiá»‡u á»©ng dáº­p ná»•i */
+    transform: translateY(1px); /* Hiá»‡u á»©ng nháº¥n xuá»‘ng */
+  }
+
+  /* Gradient text class for greeting */
+  .gradient-name {
+    background: linear-gradient(90deg, #0453F4, #F600FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    display: flex;
+    padding: 60px 80px;
+    gap: 60px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - 100px); /* Chiá»u cao toÃ n mÃ n hÃ¬nh trá»« navbar */
+  }
+
+  .hero-left {
+    flex: 1;
+  }
+
+  .hero-left h1 {
+    font-size: 48px;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+  }
+
+  .hero-left p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+  }
+
+  .hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 500px;
+    height: 350px;
+    background: #d4d4d4;
+    border-radius: 16px;
+  }
+
+  /* Button Táº¡o Quiz Má»›i */
+  .btn-create-quiz {
+    background: linear-gradient(90deg, #0453F4, #F600FF);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(4, 83, 244, 0.3);
+  }
+
+  .btn-create-quiz:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(4, 83, 244, 0.4);
+  }
+
+  .btn-create-quiz:active,
+  .btn-create-quiz.clicked {
+    background: #6b6b6b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+  }

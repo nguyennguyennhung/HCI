@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <title>Làm bài quiz - 9</title>
+<link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="lambaithuvien.page.css">
+
+</head>
+
+<body>
+    <!-- ====================== NAVBAR ====================== -->
+    <div class="navbar">
+        <div class="logo-box">
+            <div class="logo-circle"></div>
+            <span>Logo + tên</span>
+        </div>
+
+        <div class="nav-links">
+            <span class="nav-item" onclick="goHome()">Home</span>
+            <span class="nav-item" onclick="goClass()">Lớp học</span>
+
+            <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
+                <span style="background: linear-gradient(90deg, #0453F4, #F600FF); -webkit-background-clip: text; background-clip: text; color: transparent;">Thư viện</span> để�
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+                    <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
+                </div>
+            </div>
+
+            <span class="nav-item">🔔</span>
+        </div>
+
+        <button class="user-profile-btn" id="userProfileBtn" onclick="profileClick()">
+            <div class="user-avatar"></div>
+            <span>NPN</span>
+        </button>
+    </div>
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="container">
+        <div class="page-title">Làm bài quiz</div>
+
+        <!-- Timer -->
+        <div class="timer" id="timer">Thời gian: 1:00</div>
+
+        <!-- Info Card -->
+        <div class="info-card">
+            <div class="info-title">Bài tập</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Tên bài quiz:</span>
+                    <div class="info-value" id="quizName">�ôn tập từ vựng - School</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Loại câu hỏi:</span>
+                    <div class="info-value" id="questionType">Một �đáp án �đúng</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Chủ �đề:</span>
+                    <div class="info-value" id="subject">Tiếng Anh- Từ vựng</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Ngày:</span>
+                    <div class="info-value" id="date">03/12/2025</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Mô tả:</span>
+                    <div class="info-value" id="description">Bài tập ôn tập về từ vựng trường học</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Phân loại câu hỏi:</span>
+                    <div class="info-value" id="level">Dễ</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Số câu:</span>
+                    <div class="info-value" id="totalQuestions">2</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Thời gian (phút):</span>
+                    <div class="info-value" id="timeLimit">1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+            <div class="question-header">Câu hỏi:</div>
+            <div class="question-text" id="questionText">
+                "School" có nghĩa là gì?
+            </div>
+
+            <div class="answers-container" id="answersContainer">
+                <div class="answer-option" onclick="selectAnswer(0)">
+                    <input type="radio" name="answer" class="answer-radio" id="answer0">
+                    <label class="answer-text" for="answer0">Đáp án: nhà</label>
+                </div>
+                <div class="answer-option" onclick="selectAnswer(1)">
+                    <input type="radio" name="answer" class="answer-radio" id="answer1">
+                    <label class="answer-text" for="answer1">Đáp án: trường học</label>
+                </div>
+                <div class="answer-option" onclick="selectAnswer(2)">
+                    <input type="radio" name="answer" class="answer-radio" id="answer2">
+                    <label class="answer-text" for="answer2">Đáp án: lớp học</label>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="nav-btn" id="prevBtn" onclick="prevQuestion()"></button>
+                <div class="page-indicator" id="pageIndicator">1/2</div>
+                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">để�</button>
+            </div>
+        </div>
+
+        <button class="submit-btn" onclick="submitQuiz()">Kết quả</button>
+    </div>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="lambaithuvien.page.js"></script>
+
+</body>
+</html>
+

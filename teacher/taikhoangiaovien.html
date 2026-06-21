@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <title>Tài khoản - 2</title>
+<link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="taikhoangiaovien.page.css">
+
+</head>
+
+<body>
+    <!-- ====================== NAVBAR ====================== -->
+    <div class="navbar">
+        <div class="logo-box">
+            <div class="logo-circle"></div>
+            <span>Logo + tên</span>
+        </div>
+
+        <div class="nav-links">
+            <span class="nav-item" onclick="goHome()">Home</span>
+            <span class="nav-item" onclick="goClass()">Lớp học</span>
+
+            <div class="nav-item" id="libraryBtn" onclick="toggleLibrary(event)">
+                Thư viện 📚�
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+                    <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
+                </div>
+            </div>
+
+            <span class="nav-item">🔔</span>
+        </div>
+
+        <button class="user-profile-btn active-state" id="userProfileBtn">
+            <div class="user-avatar"></div>
+            <span>NPN</span>
+        </button>
+    </div>
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="container">
+        <h2>Tài khoản</h2>
+
+        <div class="tab-bar">
+            <div class="tab active" onclick="switchTab(0)">Thông tin cơ bản</div>
+            <div class="tab" onclick="switchTab(1)">Đđểi mật khẩu</div>
+            <div class="tab" onclick="switchTab(2)">Đồng xuất</div>
+        </div>
+
+        <!-- CARD: Thông tin cơ bản -->
+        <div class="card" id="card1">
+            <div class="profile-section">
+                <div class="avatar-section">
+                    <div class="avatar-container" onclick="document.getElementById('avatarInput').click()">
+                        <div class="avatar" id="avatar">
+                            <span class="avatar-placeholder">để?�</span>
+                        </div>
+                    </div>
+                    <div class="avatar-label">Ảnh �đại diđển</div>
+                    <input type="file" id="avatarInput" accept="image/*">
+                </div>
+
+                <div class="info-section">
+                    <div class="form-group">
+                        <label>Họ tên:</label>
+                        <input type="text" id="fullName" value="Nguyễn Văn A">
+                    </div>
+
+                    <div class="form-group">
+                        <label>SĐT:</label>
+                        <input type="tel" id="phone" value="0123456789">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Giới tính:</label>
+                        <input type="text" id="gender" value="Nam">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ngày sinh:</label>
+                        <input type="date" id="birthdate" value="2000-01-01">
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Email:</label>
+                        <input type="email" id="email" value="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Môn học:</label>
+                        <input type="text" id="subject" value="Tiếng Anh">
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="save-btn" id="saveBtn">Lưu</button>
+        </div>
+
+        <!-- CARD: Đđểi mật khẩu -->
+        <div class="card" id="card2" style="display:none;">
+            <div class="form-group">
+                <label>Mật khẩu cũ:</label>
+                <input type="password" id="oldPassword" readonly>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Mật khẩu mới:</label>
+                <input type="password" id="newPassword" placeholder="Nhập mật khẩu mới">
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Xác nhận mật khẩu mới:</label>
+                <input type="password" id="confirmPassword" placeholder="Xác nhận mật khẩu mới">
+            </div>
+
+            <button class="save-btn" id="changePasswordBtn">Lưu</button>
+        </div>
+
+        <!-- CARD: Đồng xuất -->
+        <div class="card" id="card3" style="display:none;">
+            <h3 style="margin-bottom: 15px;">Đồng xuất</h3>
+            <p style="margin-bottom: 25px; color: #666;">Bạn có chắc chắn muốn đểng xuất?</p>
+            <button class="save-btn" id="logoutBtn">Đồng xuất</button>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận lưu (Thông tin cơ bản) -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <h3>Lưu thông tin cá nhân của bạn nhé?</h3>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirmSave">Đồng ý</button>
+                <button class="modal-btn secondary" id="cancelSave">Quay lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thành công (Thông tin cơ bản) -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="success-message">Đã lưu thành công !</div>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận đểi mật khẩu -->
+    <div class="modal-overlay" id="confirmPasswordModal">
+        <div class="modal">
+            <h3>Lưu mật khẩu mới của bạn nhé?</h3>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirmPasswordSave">Đồng ý</button>
+                <button class="modal-btn secondary" id="cancelPasswordSave">Quay lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thành công đểi mật khẩu -->
+    <div class="modal-overlay" id="successPasswordModal">
+        <div class="modal">
+            <div class="success-message">Đã lưu thành công !</div>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận đểng xuất -->
+    <div class="modal-overlay" id="confirmLogoutModal">
+        <div class="modal">
+            <h3>Bạn có chắc chắn muốn đểng xuất?</h3>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirmLogout">Đồng ý</button>
+                <button class="modal-btn secondary" id="cancelLogout">Quay lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal đểng xuất thành công -->
+    <div class="modal-overlay" id="successLogoutModal">
+        <div class="modal">
+            <div class="success-message">Đã đểng xuất thành công !</div>
+        </div>
+    </div>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="taikhoangiaovien.page.js"></script>
+
+</body>
+</html>
+

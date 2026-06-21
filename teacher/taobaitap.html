@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<title>Tạo bài tập </title>
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="taobaitap.page.css">
+
+</head>
+
+<body>
+
+<!-- ====================== NAVBAR ====================== -->
+<div class="navbar">
+  <div class="logo-box">
+    <div class="logo-circle"></div>
+    <span>Logo + tên</span>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <span class="nav-item" onclick="goHome()">Home</span>
+    <span class="nav-item" onclick="goClass()">Lớp học</span>
+
+    <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
+         <span style="background: linear-gradient(90deg, #0453F4, #F600FF); -webkit-background-clip: text; background-clip: text; color: transparent;">Thư viện</span> để�
+      <div class="dropdown-menu" id="dropdownMenu">
+        <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
+      </div>
+    </div>
+
+    <span class="nav-item">🔔</span>
+  </div>
+
+  <button class="user-profile-btn" id="userProfileBtn" onclick="profileClick()">
+    <div class="user-avatar"></div>
+    <span id="usernameNav">NPN</span>
+  </button>
+</div>
+
+<!-- ===================== MAIN ===================== -->
+<div class="container">
+
+    <h2>Tạo bài tập</h2>
+
+    <div class="tab-bar">
+        <div class="tab active" onclick="switchTab(0)">Thông tin cơ bản</div>
+        <div class="tab" onclick="switchTab(1)">Tạo câu hỏi</div>
+        <div class="tab" onclick="switchTab(2)">Xem toàn bộ �đề thi</div>
+    </div>
+
+    <!-- CARD 1: Thông tin cơ bản -->
+    <div class="card" id="card1">
+        <div class="form-group">
+            <label>Tên bài quiz:</label>
+            <input>
+        </div>
+
+        <div class="form-group">
+            <label>Chủ �đề:</label>
+            <input>
+        </div>
+
+        <div class="form-group">
+            <label>Mô tả:</label>
+            <input>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group small-input">
+                <label>Số câu:</label>
+                <input>
+            </div>
+
+            <div class="form-group dropdown-card small-input">
+                <label>Loại câu hỏi:</label>
+                <input id="typeInput" readonly onclick="toggleType()">
+                <div class="dropdown-box" id="typeBox">
+                    <div class="dropdown-item" onclick="selectType('Một �đáp án �đúng')">Một �đáp án �đúng</div>
+                    <div class="dropdown-item" onclick="selectType('Nhiều �đáp án �đúng')">Nhiều �đáp án �đúng</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group small-input">
+                <label>Thời gian (phút):</label>
+                <input>
+            </div>
+
+            <div class="form-group small-input">
+                <label>Ngày:</label>
+                <input type="date">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group dropdown-card small-input">
+                <label>Phân loại câu hỏi:</label>
+                <input id="levelInput" readonly onclick="toggleLevel()">
+                <div class="dropdown-box" id="levelBox">
+                    <div class="dropdown-item" onclick="selectLevel('Dễ')">Dễ</div>
+                    <div class="dropdown-item" onclick="selectLevel('Trung bình')">Trung bình</div>
+                    <div class="dropdown-item" onclick="selectLevel('Khó')">Khó</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="save-info-btn" onclick="saveBasicInfo()">Lưu thông tin</button>
+    </div>
+
+    <!-- CARD 2: Tạo câu hỏi -->
+    <div class="card" id="card2" style="display:none;">
+        <div class="question-section" id="questionCard1">
+            <div style="margin-bottom: 24px;">
+                <label class="question-label">Câu hỏi:</label>
+                <input type="text" class="question-input" placeholder="Nhập câu hỏi">
+            </div>
+
+            <div id="answersContainer1">
+                <div class="answer-item">
+                    <input type="radio" name="correctAnswer1" class="answer-radio" value="1">
+                    <span class="answer-label">Đáp án:</span>
+                    <input type="text" class="answer-input" placeholder="Nhập �đáp án">
+                    <button class="delete-answer-btn">✖</button>
+                </div>
+
+                <div class="answer-item">
+                    <input type="radio" name="correctAnswer1" class="answer-radio" value="2">
+                    <span class="answer-label">Đáp án:</span>
+                    <input type="text" class="answer-input" placeholder="Nhập �đáp án">
+                    <button class="delete-answer-btn">✖</button>
+                </div>
+            </div>
+
+            <div class="question-actions">
+                <button class="add-answer-btn" onclick="addAnswer(1)">+</button>
+                <button class="add-question-btn" onclick="nextQuestion()">+ Thêm câu hỏi</button>
+                <button class="save-question-btn" onclick="saveQuestion(1)">Lưu câu hỏi</button>
+            </div>
+
+            <div class="question-navigation">
+                <input type="number" class="page-input" value="1" min="1" id="pageNumber1" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 3: Xem toàn bộ �đề thi -->
+    <div class="card" id="card3" style="display:none;">
+        <div class="preview-header">
+            <div class="preview-title" id="previewTitle">Tên bài quiz</div>
+            <div class="preview-info-grid">
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Chủ �đề:</span>
+                    <span class="preview-info-value" id="previewSubject">-</span>
+                </div>
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Loại câu hỏi:</span>
+                    <span class="preview-info-value" id="previewType">-</span>
+                </div>
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Mô tả:</span>
+                    <span class="preview-info-value" id="previewDesc">-</span>
+                </div>
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Phân loại:</span>
+                    <span class="preview-info-value" id="previewLevel">-</span>
+                </div>
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Số câu:</span>
+                    <span class="preview-info-value" id="previewCount">-</span>
+                </div>
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Ngày:</span>
+                    <span class="preview-info-value" id="previewDate">-</span>
+                </div>
+                <div class="preview-info-item">
+                    <span class="preview-info-label">Thời gian:</span>
+                    <span class="preview-info-value" id="previewTime">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="previewQuestionsContainer">
+            <!-- Questions will be loaded here -->
+        </div>
+
+        <button class="preview-submit-btn" onclick="submitQuiz()">Lưu �đề thi</button>
+    </div>
+
+</div>
+
+<!-- Modal xác nhận lưu -->
+<div class="save-modal-overlay" id="saveModalOverlay">
+    <div class="save-modal">
+        <div class="save-modal-title">Lưu và hoàn thành �đề thi này nhé?</div>
+        <div class="save-modal-buttons">
+            <button class="save-modal-btn confirm" onclick="confirmSaveQuiz()">Đồng ý</button>
+            <button class="save-modal-btn cancel" onclick="closeSaveModal()">Quay lại</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal thành công -->
+<div class="save-modal-overlay" id="successModalOverlay">
+    <div class="success-modal">
+        <div class="success-message">Đã lưu thành công !</div>
+    </div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="taobaitap.page.js"></script>
+
+</body>
+</html>
+

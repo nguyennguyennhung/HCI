@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <title>Thông tin lớp học giáo viên</title>
+<link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="ttinlophocgiaovien.page.css">
+
+</head>
+
+
+<body>
+    <!-- ====================== NAVBAR ====================== -->
+    <div class="navbar">
+        <div class="logo-box">
+            <div class="logo-circle"></div>
+            <span>Logo + tên</span>
+</div>
+
+
+        <div class="nav-links">
+            <span class="nav-item" onclick="goHome()">Home</span>
+            <span class="nav-item active" onclick="goClass()">Lớp học</span>
+            <span class="nav-item" onclick="createQuiz()">Tạo bài tập</span>
+            <span class="nav-item">🔔</span>
+        </div>
+
+
+        <button class="user-profile-btn" id="userProfileBtn">
+            <div class="user-avatar"></div>
+            <span>NPN</span>
+        </button>
+    </div>
+
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="container">
+        <h2>Thông tin lớp học</h2>
+
+
+        <div class="tab-bar">
+            <div class="tab active" onclick="switchTab(0)">Thông tin lớp học</div>
+            <div class="tab" onclick="switchTab(1)">Quản lý học sinh</div>
+            <div class="tab" onclick="switchTab(2)">Hồ sơ bài tập</div>
+        </div>
+
+
+        <!-- CARD: Thông tin lớp học -->
+        <div class="card" id="card1">
+            <div class="card-title">Lớp Tiếng Anh 1</div>
+
+
+            <div class="form-grid">
+                <div class="form-row">
+                    <label>Giáo viên:</label>
+                    <input type="text" id="teacherInput" value="Nguyễn Văn A">
+                </div>
+   <div class="form-row">
+                    <label>Học sinh:</label>
+                    <input type="number" id="studentsInput" value="30">
+                </div>
+
+
+                <div class="form-row">
+                    <label>Mã lớp:</label>
+                    <input type="text" id="classCodeInput" value="ENG10A1" readonly>
+                    <button class="copy-btn" onclick="copyClassCode()">
+                        <svg class="copy-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                        </svg>
+                    </button>
+                </div>
+
+
+                <div class="form-row">
+                    <label>Môn học:</label>
+                    <input type="text" id="subjectInput" value="Tiếng anh">
+                </div>
+            </div>
+
+
+            <button class="save-btn" id="saveBtn">Lưu thông tin</button>
+        </div>
+
+
+        <!-- CARD: Quản lý học sinh -->
+        <div class="card" id="card2" style="display:none;">
+            <h3>Quản lý học sinh</h3>
+            <p>Chức năng đang phát triển...</p>
+        </div>
+
+
+        <!-- CARD: Quản lý bài tập -->
+        <div class="card" id="card3" style="display:none;">
+            <h3>Quản lý bài tập</h3>
+            <p>Chức năng đang phát triển...</p>
+        </div>
+
+
+        <!-- CARD: Thống kê lớp học -->
+ <div class="card" id="card4" style="display:none;">
+            <h3>Thống kê lớp học</h3>
+            <p>Chức năng đang phát triển...</p>
+        </div>
+    </div>
+
+
+    <!-- Modal xác nhận lưu -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <h3>Lưu thông tin lớp học của bạn nhé?</h3>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirmSave">Đồng ý</button>
+                <button class="modal-btn secondary" id="cancelSave">Quay lại</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal thành công -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="success-message">Đã lưu thành công !</div>
+        </div>
+    </div>
+
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="ttinlophocgiaovien.page.js"></script>
+
+</body>
+</html>
+
+

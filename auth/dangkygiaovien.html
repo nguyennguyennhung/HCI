@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<title>Đđăng ký giáo viên</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="center-screen">
+    <div class="card page-layout">
+      <div class="pane image-pane">
+        <div class="auth-visual">
+          <div class="auth-visual-card">👩‍🏫</div>
+          <p>Tạo tài khoản giáo viên mới để quản lý lớp học và bài tập.</p>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <strong>Đđăng ký giáo viên</strong>
+        </div>
+
+        <h1>Tạo tài khoản</h1>
+        <p class="help-text">Nhập tên đểđăng nhập và email để bắt đầu.</p>
+
+        <div class="form-group">
+          <label for="registerUser">Tên đểđăng nhập</label>
+          <input id="registerUser" class="input" type="text" placeholder="Tên đểđăng nhập">
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input id="registerEmail" class="input" type="email" placeholder="Email (tùy chọn)">
+        </div>
+
+        <div class="form-group">
+          <label for="registerPass">Mật khẩu</label>
+          <input id="registerPass" class="input" type="password" placeholder="Mật khẩu">
+        </div>
+
+        <button class="btn btn-fullwidth" onclick="register()">Đđăng ký</button>
+
+        <p class="help-text" style="margin-top:18px;">Đã có tài khoản? <a href="dangnhapgvien.html">Đđăng nhập</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="dangkygiaovien.page.js"></script>
+
+</body>
+</html>
+

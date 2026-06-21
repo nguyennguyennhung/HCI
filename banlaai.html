@@ -2,36 +2,41 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<title>Bạn là ai?</title>
-<style>
-body{margin:0;
-    font-family:Arial;
-    background:#eef4ff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh}
-.box{background:white;
-    padding:30px;
-    border-radius:16px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    text-align:center;
-    width:300px}
-.btn{padding:14px 20px;border:none;border-radius:8px;margin-top:12px;width:100%;cursor:pointer;color:white;background:#4A60F4;font-size:15px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<title>HCI - Chọn vai trò</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-<div class="box">
-    <h2>Bạn là ai?</h2>
+  <div class="center-screen">
+    <div class="card auth-card">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div>
+          <strong>HCI Learning</strong>
+          <p class="help-text">Chọn vai trò và bắt đầu trải nghiệm.</p>
+        </div>
+      </div>
 
-    <button class="btn" onclick="location.href='dangnhap.html'">
-        Học sinh
-    </button>
+      <h1>Bạn là ai?</h1>
+      <p class="help-text">Chọn học sinh để làm bài hoặc giáo viên để quản lý lớp học.</p>
 
-    <button class="btn" onclick="location.href='dangnhapgvien.html'">
-        Giáo viên
-    </button>
-</div>
+      <div class="role-grid">
+        <button class="btn btn-block" onclick="location.href='auth/dangnhap.html'">
+            Học sinh
+        </button>
+
+        <button class="btn btn-block btn-secondary" onclick="location.href='auth/dangnhapgvien.html'">
+            Giáo viên
+        </button>
+      </div>
+    </div>
+  </div>
+<script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
 </body>
 </html>
+

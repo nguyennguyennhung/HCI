@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<title>Bộ máy 6 sao</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="trangchu.page.css">
+
+</head>
+<body>
+
+<div class="navbar">
+
+  <div class="logo-box">
+    <div class="logo-circle"></div>
+    <span>Logo + tên</span>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <span class="nav-item active" onclick="setActive(this)">Home</span>
+
+    <span class="nav-item" onclick="goClass()">Lớp học</span>
+    
+
+    <div class="nav-item" id="libraryBtn" onclick="toggleLibrary(event)">
+      Thư viện 📚�
+      <div class="dropdown-menu" id="dropdownMenu" aria-hidden="true">
+        <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
+      </div>
+    </div>
+
+    <span class="nav-item">🔔</span>
+  </div>
+
+  <button class="user-profile-btn" id="userProfileBtn" onclick="profileClick()">
+    <div class="user-avatar"></div>
+    <span>NPN</span>
+  </button>
+
+</div>
+
+<div class="hero-section">
+  <div class="hero-left">
+    <h1 id="greeting">Xin chào!</h1>
+    <p>
+      Tạo câu hỏi để ôn tập ngay bây giờ, giúp bạn củng cố kiến thức nhanh chóng, hiệu quả với vô vàn tính năng, blalvlvlvlvlvlvlvlvlvlvlvlvlvl
+    </p>
+    <button class="btn-create-quiz" id="btnCreateQuiz" onclick="createQuiz()">Tạo bài mới</button>
+  </div>
+  
+  <div class="hero-right">
+    <div class="hero-image"></div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="trangchu.page.js"></script>
+
+</body>
+</html>
+

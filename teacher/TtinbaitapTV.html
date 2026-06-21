@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<title>Thông tin bài tập</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="TtinbaitapTV.page.css">
+
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo-box">
+    <div class="logo-circle"></div>
+    <span>Logo + tên</span>
+  </div>
+
+  <div class="nav-links">
+    <span class="nav-item" onclick="goHome()">Home</span>
+    <span class="nav-item" onclick="goClass()">Lớp học</span>
+
+    <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
+      Thư viện 📚�
+      <div class="dropdown-menu" id="dropdownMenu">
+        <div class="dropdown-item" onclick="goToLibrary()">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item">Lịch sử làm bài</div>
+      </div>
+    </div>
+
+    <span class="nav-item">🔔</span>
+  </div>
+
+  <button class="user-profile-btn" id="userProfileBtn" onclick="profileClick()">
+    <div class="user-avatar"></div>
+    <span>NPN</span>
+  </button>
+</div>
+
+<div class="quiz-info-container">
+  <h1 class="page-title">Thông tin bài tập</h1>
+
+  <div class="info-card">
+    <div class="info-row">
+      <div class="info-label">Tên bài quiz:</div>
+      <input type="text" class="info-input" value="�ôn tập từ vựng - School" readonly>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Chủ �đề:</div>
+      <input type="text" class="info-input" value="Tiếng Anh - Từ vựng" readonly>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Mô tả:</div>
+      <input type="text" class="info-input" value="Bài tập ôn tập từ vựng về trường học" readonly>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Số câu:</div>
+      <div class="two-column">
+        <div>
+          <input type="text" class="info-input small" value="2" readonly>
+        </div>
+        <div>
+          <span style="font-size: 14px; color: #666;">Loại câu hỏi: </span>
+          <input type="text" class="info-input" value="Một �đáp án" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Thời gian (phút):</div>
+      <div class="two-column">
+        <div>
+          <input type="text" class="info-input small" value="1" readonly>
+        </div>
+        <div>
+          <span style="font-size: 14px; color: #666;">Ngày: </span>
+          <input type="text" class="info-input" value="03/12/2024" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Điểm gần nhất:</div>
+      <div class="two-column">
+        <div>
+          <input type="text" class="info-input small" value="8.5/10" readonly>
+        </div>
+        <div>
+          <span style="font-size: 14px; color: #666;">Phần loại câu hỏi: </span>
+          <select class="info-select" disabled>
+            <option>Dễ</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn-action btn-do-quiz" onclick="doQuiz()">
+      để�️ Làm bài
+    </button>
+    <button class="btn-action btn-edit" onclick="editQuiz()">
+      để?� Sửa bài
+    </button>
+    <button class="btn-action btn-delete" onclick="showDeleteModal()">
+      🗑️ Xóa bài
+    </button>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-content">
+    <div class="modal-title">Bạn muốn xóa �đề thi này?</div>
+    <div class="modal-buttons">
+      <button class="modal-btn confirm" onclick="confirmDelete()">Đồng ý</button>
+      <button class="modal-btn cancel" onclick="closeDeleteModal()">Quay lại</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="TtinbaitapTV.page.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,370 @@
+body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #e5ebf5;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    .navbar {
+        background: #fff;
+        padding: 14px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .logo-box {
+        display:flex;
+        gap:10px;
+        align-items:center;
+        font-weight:600;
+        font-size:17px;
+        flex:1;
+    }
+
+    .logo-circle {
+        width:36px;
+        height:36px;
+        border-radius:50%;
+        background:#e6e6e6;
+    }
+
+    .nav-links {
+        flex:2;
+        display:flex;
+        justify-content: space-between;
+        align-items:center;
+        font-weight:600;
+        font-size:15px;
+        position:relative;
+        margin:0 30px;
+    }
+
+    .nav-item {
+        cursor:pointer;
+        padding:4px 8px;
+        color:#000;
+        transition:opacity 0.15s ease;
+        position:relative;
+    }
+
+    .nav-item:hover {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .active {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+    }
+
+    .nav-item:not(.active):not(:hover) {
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+        color: #000;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        min-width: 200px;
+        background:#fff;
+        border-radius:10px;
+        box-shadow:0 6px 20px rgba(3,10,18,0.08);
+        padding:6px 0;
+        display:none;
+        flex-direction:column;
+        z-index:200;
+    }
+
+    .dropdown-item {
+        padding:10px 14px;
+        font-size:14px;
+        color:#0b0b0b;
+        white-space:nowrap;
+        cursor:pointer;
+    }
+
+    .dropdown-item:hover { background:#f4f6fb; }
+
+    .user-profile-btn {
+        display:flex;
+        align-items:center;
+        padding:4px 12px 4px 4px;
+        border:none;
+        border-radius:20px;
+        background:#fff;
+        box-shadow:0 2px 4px rgba(0,0,0,0.05), inset 0 0 0 1px #eee;
+        cursor:pointer;
+        font-weight:500;
+        font-size:15px;
+        gap:8px;
+        color:#000;
+        transition:all 0.2s ease;
+        width:fit-content;
+    }
+
+    .user-avatar {
+        width:28px;
+        height:28px;
+        border-radius:50%;
+        background:#b8f1c4;
+    }
+
+    .user-profile-btn:active,
+    .user-profile-btn.active-state {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        color: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 0 0 1px transparent;
+        transform: translateY(1px);
+    }
+
+    
+
+    /* ---------------- CONTENT ---------------- */
+    .container {
+        padding: 40px 60px;
+    }
+
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+    /* TAB BAR */
+    .tab-bar {
+        display: flex;
+        background: white;
+        padding: 6px;
+        border-radius: 14px;
+        gap: 8px;
+        margin-bottom: 32px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .tab {
+        flex: 1;
+        text-align: center;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #222;
+    }
+
+    .tab.active {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .tab:hover:not(.active) {
+        background: #f5f5f5;
+    }
+
+    /* TAB CONTENT */
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    /* INFO CARD */
+    .info-card {
+        background: #fff;
+        padding: 32px;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        max-width: 600px;
+    }
+
+    .class-name {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .info-row {
+        display: flex;
+        margin-bottom: 16px;
+        font-size: 15px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        min-width: 120px;
+        color: #333;
+    }
+
+    .info-value {
+        color: #666;
+    }
+
+    .copy-icon {
+        margin-left: 8px;
+        cursor: pointer;
+        color: #0453F4;
+        font-size: 18px;
+    }
+
+    .copy-icon:hover {
+        opacity: 0.7;
+    }
+
+    /* BÃ€I Táº¬P SECTION */
+    .assignment-header {
+        background: #e8f0fe;
+        padding: 16px 24px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .assignment-count {
+        background: #fff;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 700;
+        color: #0453F4;
+    }
+
+    .assignment-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    /* ASSIGNMENT CONTAINER WITH SCROLLBAR */
+    .assignment-container {
+        max-height: 500px;
+        overflow-y: auto;
+        padding-right: 8px;
+        position: relative;
+    }
+
+    /* Custom scrollbar */
+    .assignment-container::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .assignment-container::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .assignment-container::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #0453F4, #F600FF);
+        border-radius: 4px;
+    }
+
+    .assignment-container::-webkit-scrollbar-thumb:hover {
+        opacity: 0.8;
+    }
+
+    /* ASSIGNMENT CARD */
+    .assignment-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: all 0.2s ease;
+    }
+
+    .assignment-card:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+
+    .assignment-number {
+        background: #f0f0f0;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: #333;
+        flex-shrink: 0;
+    }
+
+    .assignment-info {
+        flex: 1;
+    }
+
+    .assignment-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 4px;
+    }
+
+    .assignment-deadline {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .assignment-btn {
+        padding: 10px 24px;
+        border: none;
+        border-radius: 24px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .btn-do {
+        background: linear-gradient(90deg, #0453F4, #F600FF);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(4, 83, 244, 0.3);
+    }
+
+    .btn-do:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(4, 83, 244, 0.4);
+    }
+
+    .btn-result {
+        background: #fff;
+        color: #333;
+        border: 1px solid #ddd;
+    }
+
+    .btn-result:hover {
+        background: #f5f5f5;
+    }

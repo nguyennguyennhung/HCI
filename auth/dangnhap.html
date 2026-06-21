@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- ✅ charset PHẢI là thẻ đầu tiên trong <head> -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts: Be Vietnam Pro - Hỗ trợ tiếng Việt tốt nhất -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <title>Đăng nhập học sinh - Quiz Ngoại Ngữ</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div class="center-screen">
+    <div class="card page-layout">
+
+      <!-- Pane trái: hình ảnh minh hoạ -->
+      <div class="pane image-pane">
+        <div class="auth-visual">
+          <div class="auth-visual-card">🎓</div>
+          <p>Đăng nhập để truy cập bài tập và lớp học của bạn.</p>
+        </div>
+      </div>
+
+      <!-- Pane phải: form đăng nhập -->
+      <div class="pane">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <strong>Học sinh</strong>
+        </div>
+
+        <h1>Đăng nhập</h1>
+        <p class="help-text">Nhập tên đăng nhập và mật khẩu để bắt đầu.</p>
+
+        <!-- Thông báo lỗi từ API (ẩn mặc định) -->
+        <div id="login-error" style="display:none;margin-bottom:16px;padding:12px 16px;
+          background:#fef2f2;border:1px solid #fecaca;border-radius:12px;
+          color:#dc2626;font-size:0.875rem"></div>
+
+        <div class="form-group">
+          <label for="loginUser">Tên đăng nhập</label>
+          <input id="loginUser" class="input" type="text"
+            placeholder="Tên đăng nhập" autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPass">Mật khẩu</label>
+          <input id="loginPass" class="input" type="password"
+            placeholder="Mật khẩu" autocomplete="current-password" />
+        </div>
+
+        <button id="loginBtn" class="btn btn-fullwidth" onclick="login()">Đăng nhập</button>
+
+        <p class="help-text" style="margin-top:18px;">
+          Chưa có tài khoản? <a href="dangky.html">Đăng ký</a>
+        </p>
+        <p class="help-text" style="margin-top:6px;">
+          Là giáo viên? <a href="dangnhapgvien.html">Đăng nhập tại đây</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thứ tự script quan trọng: auth → ui → api → page logic -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="dangnhap.page.js"></script>
+</body>
+</html>

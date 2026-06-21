@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<title>Thông tin lớp học</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="ttinlophoc.page.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================ -->
+<div class="navbar">
+  <div class="logo-box">
+    <div class="logo-circle"></div>
+    <span>Logo + tên</span>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <span class="nav-item" onclick="goHome()">Home</span>
+    <span class="nav-item active">Lớp học</span>
+    
+    <div class="nav-item" id="libraryBtn" onclick="toggleLibrary(event)">
+      Thư viện 📚�
+      <div class="dropdown-menu" id="dropdownMenu">
+        <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
+      </div>
+    </div>
+
+    <span class="nav-item">🔔</span>
+  </div>
+
+  <button class="user-profile-btn" id="userProfileBtn" onclick="profileClick()">
+    <div class="user-avatar"></div>
+    <span>NPN</span>
+  </button>
+</div>
+
+<!-- ================= PAGE CONTENT ================ -->
+<div class="container">
+
+    <h1 class="page-title">Thông tin lớp học</h1>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar">
+        <div class="tab active" onclick="switchTab(0)">Thông tin lớp học</div>
+        <div class="tab" onclick="switchTab(1)">Bài tập</div>
+        <div class="tab" onclick="switchTab(2)">Lịch sử làm bài</div>
+    </div>
+
+    <!-- TAB 1: Thông tin lớp học -->
+    <div class="tab-content active" id="tab1">
+        <div class="info-card">
+            <div class="class-name" id="className">Lớp Tiếng Anh 1</div>
+            
+            <div class="info-row">
+                <span class="info-label">Giáo viên:</span>
+                <span class="info-value" id="teacher">Nguyễn Văn A</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Học sinh:</span>
+                <span class="info-value" id="students">30</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Mã lớp:</span>
+                <span class="info-value" id="classCode">ENG10A1</span>
+                <span class="copy-icon">📋</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Môn học:</span>
+                <span class="info-value" id="subject">Tiếng anh</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: Bài tập -->
+    <div class="tab-content" id="tab2">
+        <div class="assignment-header">
+            <div class="assignment-count">2</div>
+            <h3>Bài tập</h3>
+        </div>
+
+        <div class="assignment-container">
+            <!-- Bài tập chưa làm -->
+            <div class="assignment-card">
+                <div class="assignment-number">2</div>
+                <div class="assignment-info">
+                    <div class="assignment-title">�ôn tập từ vựng - School</div>
+                    <div class="assignment-deadline">Hạn nộp bài: 12/2/2025 15:20</div>
+                </div>
+                <button class="assignment-btn btn-do" onclick="doAssignment(10)">Làm bài</button>
+            </div>
+
+            <!-- Bài tập �đã làm -->
+            <div class="assignment-card">
+                <div class="assignment-number">1</div>
+                <div class="assignment-info">
+                    <div class="assignment-title">�ôn tập từ vựng - Home</div>
+                    <div class="assignment-deadline">Hạn nộp bài: 10/11/2025 15:20</div>
+                </div>
+                <button class="assignment-btn btn-result" onclick="viewResult(9)">Kết quả</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: Lịch sử làm bài -->
+    <div class="tab-content" id="tab3">
+        <div class="info-card">
+            <p style="text-align:center; color:#999;">Chức năng đang phát triển</p>
+        </div>
+    </div>
+
+   
+
+<script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="ttinlophoc.page.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <title>Kết quả - 10</title>
+<link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="ketqualbtv.page.css">
+
+</head>
+
+<body>
+    <!-- ====================== NAVBAR ====================== -->
+    <div class="navbar">
+        <div class="logo-box">
+            <div class="logo-circle"></div>
+            <span>Logo + tên</span>
+        </div>
+
+        <div class="nav-links">
+            <span class="nav-item" onclick="goHome()">Home</span>
+            <span class="nav-item" onclick="goClass()">Lớp học</span>
+
+            <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
+                <span style="background: linear-gradient(90deg, #0453F4, #F600FF); -webkit-background-clip: text; background-clip: text; color: transparent;">Thư viện</span> để�
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+                    <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
+                </div>
+            </div>
+
+            <span class="nav-item">🔔</span>
+        </div>
+
+        <button class="user-profile-btn" id="userProfileBtn" onclick="profileClick()">
+            <div class="user-avatar"></div>
+            <span>NPN</span>
+        </button>
+    </div>
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="container">
+        <div class="page-title">Kết quả</div>
+
+        <!-- Summary Card -->
+        <div class="summary-card">
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-label">Tên bài quiz:</span>
+                    <div class="summary-value" id="quizName">-</div>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Số câu:</span>
+                    <div class="summary-value" id="totalQuestions">-</div>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Số câu �đúng:</span>
+                    <div class="summary-value" id="correctAnswers">-</div>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Số câu sai:</span>
+                    <div class="summary-value" id="incorrectAnswers">-</div>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Thời gian làm bài:</span>
+                    <div class="summary-value" id="timeTaken">- phút</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Questions Results -->
+        <div class="questions-container" id="questionsContainer">
+            <!-- Questions will be loaded here -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-save" onclick="showSaveModal()">Lưu kết quả</button>
+            <button class="btn btn-back" onclick="goBack()">Quay lại</button>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận lưu -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <h3>Lưu kết quả �đề thi này nhé?</h3>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirmSave">Đồng ý</button>
+                <button class="modal-btn secondary" id="cancelSave">Quay lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thành công -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="success-message">Đã lưu thành công !</div>
+        </div>
+    </div>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="ketqualbtv.page.js"></script>
+
+</body>
+</html>
+
