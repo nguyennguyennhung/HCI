@@ -1,5 +1,5 @@
-// GÃ¡n tÃªn ngÆ°á»i dÃ¹ng vÃ o dÃ²ng chÃ o
-  const name = localStorage.getItem("username") || "NgÆ°á»i dÃ¹ng";
+// Gán tên người dùng vào dòng chào
+  const name = localStorage.getItem("username") || "Người dùng";
   const greet = document.getElementById("greeting");
   const profileName = document.querySelector('#userProfileBtn span');
 

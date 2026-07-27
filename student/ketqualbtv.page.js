@@ -146,7 +146,7 @@
 
         function openPage(page){
             if(page === 'library_saved'){ window.location.href = "../teacher/ThuvienDSL.html"; }
-            if(page === 'library_history'){ alert("Äi Ä‘áº¿n lá»‹ch sử làm bài"); }
+            if(page === 'library_history'){ alert("Danh sách lịch sử làm bài"); }
         }
 
         function goHome() {

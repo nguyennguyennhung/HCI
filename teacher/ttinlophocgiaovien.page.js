@@ -42,7 +42,7 @@
         function copyClassCode() {
             const classCode = document.getElementById('classCodeInput').value;
             navigator.clipboard.writeText(classCode).then(() => {
-                alert('ÄÃ£ sao chÃ©p mÃ£ lá»›p: ' + classCode);
+                alert('Đã sao chép mã lớp: ' + classCode);
             });
         }
 

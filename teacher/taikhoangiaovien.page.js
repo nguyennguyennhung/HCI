@@ -43,7 +43,7 @@
 
         function openPage(page){
             if(page === 'library_saved'){ window.location.href = "ThuvienDSL.html"; }
-            if(page === 'library_history'){ alert("Äi Ä‘áº¿n lá»‹ch sử làm bài"); }
+            if(page === 'library_history'){ alert("Đi đến lịch sử làm bài"); }
         }
 
         function goHome() {
@@ -57,14 +57,14 @@
         // Profile page - keep button active
         document.getElementById('userProfileBtn').classList.add('active-state');
 
-        // Láº¥y tÃªn ngÆ°á»i dÃ¹ng tá»« localStorage vÃ  hiá»ƒn thá»‹
+        // Lấy tên người dùng từ localStorage và hiển thị
         const userName = localStorage.getItem("username") || "NPN";
         const profileNameBtn = document.querySelector('#userProfileBtn span');
         if (profileNameBtn) {
             profileNameBtn.textContent = userName;
         }
 
-        // ============== QUáº¢N LÃ THÃ”NG TIN CƠ BẢN ==============
+        // ============== QUẢN LÝ THÔNG TIN CƠ BẢN ==============
         const saveBtn = document.getElementById('saveBtn');
         const confirmModal = document.getElementById('confirmModal');
         const successModal = document.getElementById('successModal');
@@ -73,7 +73,7 @@
         const avatarInput = document.getElementById('avatarInput');
         const avatar = document.getElementById('avatar');
 
-        // LÆ°u dá»¯ liá»‡u ban Ä‘ầu
+        // LƯU DỮ LIỆU BAN ĐẦU
         let originalData = {
             fullName: document.getElementById('fullName').value,
             phone: document.getElementById('phone').value,
@@ -84,7 +84,7 @@
             avatar: null
         };
 
-        // Xá»­ lÃ½ thay Ä‘á»•i áº£nh Ä‘áº¡i diá»‡n
+        // Xử lý thay đổi ảnh đại diệ  n
         avatarInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
@@ -165,17 +165,17 @@
 
             // Validate
             if (!newPass || !confirmPass) {
-                alert('Vui lÃ²ng Ä‘iá»n Ä‘áº§y Ä‘ủ thông tin!');
+                alert('Vui lòng điền đầy đủ thông tin!');
                 return;
             }
 
             if (newPass === currentPassword) {
-                alert('Máº­t kháº©u má»›i khÃ´ng Ä‘Æ°á»£c trÃ¹ng vá»›i mật khẩu cũ!');
+                alert('Mật khẩu mới không được trùng với mật khẩu cũ!');
                 return;
             }
 
             if (newPass !== confirmPass) {
-                alert('Máº­t kháº©u má»›i vÃ  xÃ¡c nháº­n máº­t kháº©u khÃ´ng khá»›p!');
+                alert('Mật khẩu mới và xác nhận mật khẩu không khớp!');
                 return;
             }
 

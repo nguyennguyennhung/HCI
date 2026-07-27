@@ -1,20 +1,20 @@
 // Dá»¯ liá»‡u mẫu
         const quizData = {
-            name: "Ã”n tập từ vựng - School",
+            name: "Bài tập từ vựng - School",
             subject: "Tiếng Anh- Từ vựng",
-            description: "BÃ i táº­p Ã´n táº­p vá» tá»« vá»±ng trÆ°á»ng há»c",
-            questionType: "Má»™t Ä‘Ã¡p Ã¡n Ä‘úng",
-            level: "Dá»…",
+            description: "Bài tập về từ vựng tiếng Anh",
+            questionType: "Một đáp án đúng",
+            level: "Dễ",
             timeLimit: 1,
             date: "03/12/2025",
             questions: [
                 {
                     question: "School có nghĩa là gì? ",
-                    answers: ["nhà", "trÆ°á»ng há»c", "lá»›p há»c"],
+                    answers: ["nhà", "trường học", "lớp học"],
                     correctAnswer: 1
                 },
                 {
-                    question: "Há»c tiáº¿ng anh lÃ ?",
+                    question: "Học tiếng anh là: ",
                     answers: ["Study", "Love", "Famiy"],
                     correctAnswer: 0
                 },
@@ -53,7 +53,7 @@
                 container.innerHTML += `
                     <div class="answer-option ${selected}" onclick="selectAnswer(${index})">
                         <input type="radio" name="answer" class="answer-radio" id="answer${index}" ${checked}>
-                        <label class="answer-text" for="answer${index}">ÄÃ¡p Ã¡n: ${answer}</label>
+                         <label class="answer-text" for="answer${index}">Đáp án: ${answer}</label>
                     </div>
                 `;
             });
@@ -100,11 +100,11 @@
                 const minutes = Math.floor(timeRemaining / 60);
                 const seconds = timeRemaining % 60;
                 document.getElementById('timer').textContent = 
-                    `Thá»i gian: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    `Thời gian: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
                 
                 if (timeRemaining <= 0) {
                     clearInterval(timerInterval);
-                    alert('Háº¿t giá» lÃ m bÃ i!');
+                    alert('Hết thời gian làm bài!');
                     submitQuiz();
                 }
             }, 1000);
@@ -180,7 +180,7 @@ function submitQuiz() {
 
         function openPage(page){
             if(page === 'library_saved'){ window.location.href = "../teacher/ThuvienDSL.html"; }
-            if(page === 'library_history'){ alert("Äi Ä‘áº¿n lá»‹ch sử làm bài"); }
+            if(page === 'library_history'){ alert( "Đi đến lịch sử làm bài"); }
         }
 
         function goHome() {

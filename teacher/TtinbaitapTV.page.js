@@ -45,7 +45,7 @@ if (profileNameBtn) {
   }
 
   function confirmDelete() {
-    alert("ÄÃ£ xÃ³a thÃ nh cÃ´ng!");
+    alert("Đã xóa thành công!");
     window.location.href = 'ThuvienDSL.html';
   }
 

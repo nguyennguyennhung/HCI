@@ -43,7 +43,7 @@
 
         function openPage(page){
             if(page === 'library_saved'){ window.location.href = "../teacher/ThuvienDSL.html"; }
-            if(page === 'library_history'){ alert("Äi Ä‘áº¿n lá»‹ch sử làm bài"); }
+         if(page === 'library_history'){ alert("Đi đến lịch sử làm bài"); }
         }
 
         function goHome() {
@@ -163,47 +163,47 @@
 
             // Validate
             if (!newPass || !confirmPass) {
-                alert('Vui lÃ²ng Ä‘iá»n Ä‘áº§y Ä‘ủ thông tin!');
+                alert('Vui lòng điền đầy đủ thông tin!');
                 return;
             }
 
             if (newPass === currentPassword) {
-                alert('Máº­t kháº©u má»›i khÃ´ng Ä‘Æ°á»£c trÃ¹ng vá»›i mật khẩu cũ!');
+                alert('Mật khẩu mới không được trùng với mật khẩu cũ!');
                 return;
             }
 
             if (newPass !== confirmPass) {
-                alert('Máº­t kháº©u má»›i vÃ  xÃ¡c nháº­n máº­t kháº©u khÃ´ng khá»›p!');
+                alert('Mật khẩu mới và xác nhận mật khẩu không khớp!');
                 return;
             }
 
-            // Má»Ÿ modal xác nhận
+            // Mở modal xác nhận
             confirmPasswordModal.classList.add('active');
         });
 
-        // XÃ¡c nháº­n lÆ°u máº­t kháº©u má»›i
+        // Xác nhận lưu mật khẩu mới
         confirmPasswordSaveBtn.addEventListener('click', () => {
             const newPass = newPasswordInput.value.trim();
 
-            // LÆ°u máº­t kháº©u má»›i vào localStorage
+            // Lưu mật khẩu mới vào localStorage
             localStorage.setItem('password', newPass);
             currentPassword = newPass;
             tempOldPassword = newPass; // Cập nhật mật khẩu tạm
 
-            // Cáº­p nháº­t máº­t kháº©u cÅ© hiá»ƒn thá»‹
+            // Cập nhật mật khẩu cũ hiện thị    
             oldPasswordInput.value = newPass;
 
             // Xóa input
             newPasswordInput.value = '';
             confirmPasswordInput.value = '';
 
-            // ÄÃ³ng modal xÃ¡c nháº­n
+            // Đóng modal xác nhận
             confirmPasswordModal.classList.remove('active');
 
-            // Hiá»ƒn thá»‹ modal thành công
+            // Hiển thị modal thành công
             successPasswordModal.classList.add('active');
 
-            // Tá»± Ä‘á»™ng Ä‘óng modal thành công sau 2 giây
+            // Tự động đ   óng modal thành công sau 2 giây
             setTimeout(() => {
                 successPasswordModal.classList.remove('active');
             }, 2000);
@@ -211,7 +211,7 @@
 
         // Hủy lưu mật khẩu - quay lại
         cancelPasswordSaveBtn.addEventListener('click', () => {
-            // Quay vá» máº­t kháº©u cÅ© (chưa update)
+             // Quay vá» máº­t kháº©u cÅ© (chưa update)
             oldPasswordInput.value = tempOldPassword;
             newPasswordInput.value = '';
             confirmPasswordInput.value = '';

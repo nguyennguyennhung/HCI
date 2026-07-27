@@ -15,10 +15,10 @@ function renderClasses() {
                 </svg>
             </button>
             <div onclick="goToClassDetail('ENG10A1')">
-                <div class="class-title">Lá»›p Tiếng Anh 1</div>
-                <div class="info-line"><b>Giáo viên:</b> Nguyá»…n VÄƒn A</div>
-                <div class="info-line"><b>Há»c sinh:</b> 30</div>
-                <div class="info-line"><b>MÃ´n há»c:</b> Tiếng anh</div>
+                <div class="class-title">Lớp Tiếng Anh 1</div>
+                <div class="info-line"><b>Giáo viên:</b> Nguyễn Văn A</div>
+                <div class="info-line"><b>Học sinh:</b> 30</div>
+                <div class="info-line"><b>Môn học:</b> Tiếng anh</div>
             </div>
         </div>
     `;
@@ -36,8 +36,8 @@ function renderClasses() {
             <div onclick="goToClassDetail('${classData.code || `CLASS_${index}`}')">
                 <div class="class-title">${classData.name}</div>
                 <div class="info-line"><b>Giáo viên:</b> ${classData.teacher}</div>
-                <div class="info-line"><b>Há»c sinh:</b> ${classData.students}</div>
-                <div class="info-line"><b>MÃ´n há»c:</b> ${classData.subject}</div>
+                <div class="info-line"><b>Học sinh:</b> ${classData.students}</div>
+                <div class="info-line"><b>Môn học:</b> ${classData.subject}</div>
             </div>
         `;
         grid.appendChild(card);
@@ -69,14 +69,12 @@ function toggleLibrary(e){
 
 function profileClick() {
     const btn = document.getElementById('userProfileBtn');
-    window.location.href = "../student/taikhoansinhvien.html";
+    window.location.href = "taikhoangiaovien.html";
     
     btn.classList.add('active-state');
     setTimeout(() => {
         btn.classList.remove('active-state');
     }, 200);
-
-    document.getElementById('dropdownMenu').style.display = 'none';
 }
 
 document.addEventListener('click', function(e){
@@ -84,11 +82,12 @@ document.addEventListener('click', function(e){
     const menu = document.getElementById('dropdownMenu');
     const profileBtn = document.getElementById('userProfileBtn');
 
-    if (!lib.contains(e.target)) {
+    // Guard: chỉ xử lý nếu element tồn tại trên trang
+    if (lib && menu && !lib.contains(e.target)) {
         menu.style.display = 'none';
     }
 
-    if (!profileBtn.contains(e.target)) {
+    if (profileBtn && !profileBtn.contains(e.target)) {
         profileBtn.classList.remove('active-state');
     }
 });
@@ -99,6 +98,7 @@ function openCreateCard() {
     document.getElementById('createCardOverlay').classList.add('show');
     
     // Clear inputs
+    document.getElementById('classNameInput').value = '';
     document.getElementById('teacherInput').value = '';
     document.getElementById('studentsInput').value = '';
     document.getElementById('classCodeInput').value = '';
@@ -111,20 +111,21 @@ function closeCreateCard() {
 }
 
 function saveClass() {
+    const name    = document.getElementById('classNameInput').value.trim();
     const teacher = document.getElementById('teacherInput').value.trim();
     const students = document.getElementById('studentsInput').value.trim();
-    const code = document.getElementById('classCodeInput').value.trim();
+    const code    = document.getElementById('classCodeInput').value.trim();
     const subject = document.getElementById('subjectInput').value.trim();
 
     // Validate inputs
-    if (!teacher || !students || !code || !subject) {
-        alert('Vui lÃ²ng Ä‘iá»n Ä‘áº§y Ä‘ủ thông tin!');
+    if (!name || !teacher || !students || !code || !subject) {
+        UI.toast('Vui lòng điền đầy đủ thông tin!', 'warning');
         return;
     }
 
     // Create new class object
     const newClass = {
-        name: 'Lá»›p Tiếng Anh 1',
+        name: name,
         teacher: teacher,
         students: students,
         code: code,
@@ -141,7 +142,7 @@ function saveClass() {
     // Close card
     closeCreateCard();
 
-    alert('ÄÃ£ táº¡o lá»›p há»c thÃ nh cÃ´ng!');
+    UI.toast('Đã tạo lớp học thành công!', 'success');
 }
 
 // Delete functions
@@ -194,7 +195,7 @@ document.getElementById('successDeleteOverlay').addEventListener('click', functi
     }
 });
 
-// Láº¥y tÃªn ngÆ°á»i dÃ¹ng tá»« localStorage
+// Lấy tên người dùng từ localStorage
 const userName = localStorage.getItem("username") || "NPN";
 const profileNameBtn = document.querySelector('#userProfileBtn span');
 if (profileNameBtn) {

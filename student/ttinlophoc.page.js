@@ -1,26 +1,26 @@
 // Class database
 const classDatabase = {
     ENG10A1: {
-        name: "Lá»›p Tiếng Anh 1",
-        teacher: "Nguyá»…n VÄƒn A",
+        name: "Lớp Tiếng Anh 1",
+        teacher: "Nguyễn Văn A",
         students: 30,
         subject: "Tiếng anh"
     },
     ENGSHFI: {
-        name: "Lá»›p Tiếng Anh 1",
-        teacher: "Nguyá»…n VÄƒn A",
+        name: "Lớp Tiếng Anh 1",
+        teacher: "Nguyễn Văn A",
         students: 30,
         subject: "Tiếng Anh"
     },
     MATH01: {
-        name: "Lá»›p Toán Cơ Bản",
-        teacher: "Tráº§n Thá»‹ B",
+        name: "Lớp Toán Cơ Bản",
+        teacher: "Trần Thị B",
         students: 25,
         subject: "Toán"
     }
 };
 
-// Load thÃ´ng tin lá»›p há»c
+// Load thông tin lớp học
 window.onload = function() {
     const classCode = localStorage.getItem("selectedClassCode") || "ENG10A1";
     const classInfo = classDatabase[classCode];
@@ -52,7 +52,7 @@ function switchTab(index) {
 
 // Assignment functions
 function doAssignment(id) {
-    alert("Báº¯t Ä‘ầu làm bài tập " + id);
+    alert("Bắt đầu làm bài tập " + id);
     // window.location.href = "do-assignment.html?id=" + id;
 }
 
@@ -65,7 +65,7 @@ function viewResult(id) {
 function copyClassCode() {
     const code = document.getElementById("classCode").textContent;
     navigator.clipboard.writeText(code).then(() => {
-        alert("ÄÃ£ sao chÃ©p mÃ£ lá»›p: " + code);
+        alert("Đã sao chép mã lớp: " + code);
     });
 }
 
@@ -78,7 +78,7 @@ function goClass() {
     window.location.href = "Dsachlophoc.html";
 }
 
-// THÃŠM ÄOáº N NÃ€Y
+// THÊM ĐỐI TƯỢNG
 const userName = localStorage.getItem("username") || "NPN";
 const profileNameBtn = document.querySelector('#userProfileBtn span');
 if (profileNameBtn) {
@@ -90,7 +90,7 @@ function openPage(page){
     if(page === 'library_saved') {
         window.location.href = '../teacher/ThuvienDSL.html';
     } else if(page === 'library_history') {
-        alert("Äi Ä‘ến: Lá»‹ch sử làm bài");
+        alert("Đi đến: Lịch sử làm bài");
     }
 }
 

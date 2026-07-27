@@ -1,14 +1,14 @@
 // Fake database lá»›p há»c
 const classDatabase = {
     ENGSHFI: {
-        name: "Lá»›p Tiếng Anh 1",
-        teacher: "Nguyá»…n VÄƒn A",
+        name: "Lớp Tiếng Anh 1",
+        teacher: "Nguyễn Văn A",
         students: 30,
         subject: "Tiếng Anh"
     },
     MATH01: {
-        name: "Lá»›p Toán Cơ Bản",
-        teacher: "Tráº§n Thá»‹ B",
+        name: "Lớp Toán Cơ Bản",
+        teacher: "Trần Thị B",
         students: 25,
         subject: "Toán"
     }
@@ -41,7 +41,7 @@ function openPage(page){
     if(page === 'library_saved') {
         window.location.href = '../teacher/ThuvienDSL.html';
     } else if(page === 'library_history') {
-        alert("Äi Ä‘ến: Lá»‹ch sử làm bài");
+        alert("Lịch sử làm bài");
     }
 }
 
@@ -92,7 +92,7 @@ function findClass(){
     const code = document.getElementById("classCodeInput").value.trim().toUpperCase();
 
     if(!classDatabase[code]){
-        alert("KhÃ´ng tÃ¬m tháº¥y mÃ£ lá»›p!");
+        alert("Không tìm thấy mã lớp!");
         return;
     }
 
@@ -124,8 +124,8 @@ function saveNewClass(){
     newCard.innerHTML = `
         <div class="class-title">${title}</div>
         <div class="info-line"><b>Giáo viên:</b> ${teacher}</div>
-        <div class="info-line"><b>Há»c sinh:</b> ${students}</div>
-        <div class="info-line"><b>MÃ´n há»c:</b> ${subject}</div>
+        <div class="info-line"><b>Học sinh:</b> ${students}</div>
+        <div class="info-line"><b>Môn học:</b> ${subject}</div>
     `;
 
     container.insertBefore(newCard, document.querySelector(".add-btn"));
@@ -135,5 +135,5 @@ function saveNewClass(){
     closeInfoCard();
     document.getElementById("classCodeInput").value = "";
     
-    alert("ÄÃ£ thÃªm lá»›p há»c thÃ nh cÃ´ng!");
+    alert("Đã thêm lớp học thành công!");
 }

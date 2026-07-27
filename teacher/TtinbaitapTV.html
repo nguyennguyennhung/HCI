@@ -25,9 +25,9 @@
     <span class="nav-item" onclick="goClass()">Lớp học</span>
 
     <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
-      Thư viện 📚�
+      Thư viện 📚
       <div class="dropdown-menu" id="dropdownMenu">
-        <div class="dropdown-item" onclick="goToLibrary()">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item" onclick="goToLibrary()">Danh sách quiz đã lưu</div>
         <div class="dropdown-item">Lịch sử làm bài</div>
       </div>
     </div>
@@ -47,11 +47,11 @@
   <div class="info-card">
     <div class="info-row">
       <div class="info-label">Tên bài quiz:</div>
-      <input type="text" class="info-input" value="�ôn tập từ vựng - School" readonly>
+      <input type="text" class="info-input" value="Ôn tập từ vựng - School" readonly>
     </div>
 
     <div class="info-row">
-      <div class="info-label">Chủ �đề:</div>
+      <div class="info-label">Chủ  đề:</div>
       <input type="text" class="info-input" value="Tiếng Anh - Từ vựng" readonly>
     </div>
 
@@ -93,7 +93,7 @@
           <input type="text" class="info-input small" value="8.5/10" readonly>
         </div>
         <div>
-          <span style="font-size: 14px; color: #666;">Phần loại câu hỏi: </span>
+          <span style="font-size: 14px; color: #666;">Phân loại câu hỏi: </span>
           <select class="info-select" disabled>
             <option>Dễ</option>
           </select>
@@ -104,10 +104,10 @@
 
   <div class="action-buttons">
     <button class="btn-action btn-do-quiz" onclick="doQuiz()">
-      để�️ Làm bài
+       Làm bài
     </button>
     <button class="btn-action btn-edit" onclick="editQuiz()">
-      để?� Sửa bài
+      🖊️ Sửa bài
     </button>
     <button class="btn-action btn-delete" onclick="showDeleteModal()">
       🗑️ Xóa bài
@@ -118,7 +118,7 @@
 <!-- Delete Confirmation Modal -->
 <div class="modal-overlay" id="deleteModal">
   <div class="modal-content">
-    <div class="modal-title">Bạn muốn xóa �đề thi này?</div>
+    <div class="modal-title">Bạn muốn xóa đề thi này?</div>
     <div class="modal-buttons">
       <button class="modal-btn confirm" onclick="confirmDelete()">Đồng ý</button>
       <button class="modal-btn cancel" onclick="closeDeleteModal()">Quay lại</button>

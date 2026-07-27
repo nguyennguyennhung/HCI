@@ -25,9 +25,9 @@
             <span class="nav-item" onclick="goClass()">Lớp học</span>
 
             <div class="nav-item" id="libraryBtn" onclick="toggleLibrary(event)">
-                Thư viện 📚�
+                Thư viện 📚
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+                    <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz đã lưu</div>
                     <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
                 </div>
             </div>
@@ -47,8 +47,8 @@
 
         <div class="tab-bar">
             <div class="tab active" onclick="switchTab(0)">Thông tin cơ bản</div>
-            <div class="tab" onclick="switchTab(1)">Đđểi mật khẩu</div>
-            <div class="tab" onclick="switchTab(2)">Đồng xuất</div>
+            <div class="tab" onclick="switchTab(1)">Đổi mật khẩu</div>
+            <div class="tab" onclick="switchTab(2)">Đăng xuất</div>
         </div>
 
         <!-- CARD: Thông tin cơ bản -->
@@ -57,10 +57,10 @@
                 <div class="avatar-section">
                     <div class="avatar-container" onclick="document.getElementById('avatarInput').click()">
                         <div class="avatar" id="avatar">
-                            <span class="avatar-placeholder">để?�</span>
+                            <span class="avatar-placeholder">để?</span>
                         </div>
                     </div>
-                    <div class="avatar-label">Ảnh �đại diđển</div>
+                    <div class="avatar-label">Ảnh đại diện</div>
                     <input type="file" id="avatarInput" accept="image/*">
                 </div>
 
@@ -115,11 +115,11 @@
             <button class="save-btn" id="changePasswordBtn">Lưu</button>
         </div>
 
-        <!-- CARD: Đồng xuất -->
+        <!-- CARD: Đăng xuất -->
         <div class="card" id="card3" style="display:none;">
-            <h3 style="margin-bottom: 15px;">Đồng xuất</h3>
-            <p style="margin-bottom: 25px; color: #666;">Bạn có chắc chắn muốn đểng xuất?</p>
-            <button class="save-btn" id="logoutBtn">Đồng xuất</button>
+            <h3 style="margin-bottom: 15px;">Đăng xuất</h3>
+            <p style="margin-bottom: 25px; color: #666;">Bạn có chắc chắn muốn đăng xuất?</p>
+            <button class="save-btn" id="logoutBtn">Đăng xuất</button>
         </div>
     </div>
 
@@ -159,10 +159,10 @@
         </div>
     </div>
 
-    <!-- Modal xác nhận đểng xuất -->
+    <!-- Modal xác nhận đăng xuất -->
     <div class="modal-overlay" id="confirmLogoutModal">
         <div class="modal">
-            <h3>Bạn có chắc chắn muốn đểng xuất?</h3>
+            <h3>Bạn có chắc chắn muốn đăng xuất?</h3>
             <div class="modal-buttons">
                 <button class="modal-btn primary" id="confirmLogout">Đồng ý</button>
                 <button class="modal-btn secondary" id="cancelLogout">Quay lại</button>
@@ -173,7 +173,7 @@
     <!-- Modal đểng xuất thành công -->
     <div class="modal-overlay" id="successLogoutModal">
         <div class="modal">
-            <div class="success-message">Đã đểng xuất thành công !</div>
+            <div class="success-message">Đã đăng xuất thành công !</div>
         </div>
     </div>
 

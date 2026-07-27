@@ -27,9 +27,9 @@
     <span class="nav-item" onclick="goClass()">Lớp học</span>
 
     <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
-         <span style="background: linear-gradient(90deg, #0453F4, #F600FF); -webkit-background-clip: text; background-clip: text; color: transparent;">Thư viện</span> để�
+         <span style="background: linear-gradient(90deg, #0453F4, #F600FF); -webkit-background-clip: text; background-clip: text; color: transparent;">Thư viện</span> 
       <div class="dropdown-menu" id="dropdownMenu">
-        <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item" onclick="openPage('library_saved')">Danh sách quiz đã lưu</div>
         <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
       </div>
     </div>
@@ -51,7 +51,7 @@
     <div class="tab-bar">
         <div class="tab active" onclick="switchTab(0)">Thông tin cơ bản</div>
         <div class="tab" onclick="switchTab(1)">Tạo câu hỏi</div>
-        <div class="tab" onclick="switchTab(2)">Xem toàn bộ �đề thi</div>
+        <div class="tab" onclick="switchTab(2)">Xem toàn bộ đề thi</div>
     </div>
 
     <!-- CARD 1: Thông tin cơ bản -->
@@ -62,7 +62,7 @@
         </div>
 
         <div class="form-group">
-            <label>Chủ �đề:</label>
+            <label>Chủ đề:</label>
             <input>
         </div>
 
@@ -81,8 +81,8 @@
                 <label>Loại câu hỏi:</label>
                 <input id="typeInput" readonly onclick="toggleType()">
                 <div class="dropdown-box" id="typeBox">
-                    <div class="dropdown-item" onclick="selectType('Một �đáp án �đúng')">Một �đáp án �đúng</div>
-                    <div class="dropdown-item" onclick="selectType('Nhiều �đáp án �đúng')">Nhiều �đáp án �đúng</div>
+                    <div class="dropdown-item" onclick="selectType('Một đáp án đúng')">Một đáp án đúng</div>
+                    <div class="dropdown-item" onclick="selectType('Nhiều đáp án đúng')">Nhiều đáp án đúng</div>
                 </div>
             </div>
         </div>
@@ -126,14 +126,14 @@
                 <div class="answer-item">
                     <input type="radio" name="correctAnswer1" class="answer-radio" value="1">
                     <span class="answer-label">Đáp án:</span>
-                    <input type="text" class="answer-input" placeholder="Nhập �đáp án">
+                    <input type="text" class="answer-input" placeholder="Nhập đáp án">
                     <button class="delete-answer-btn">✖</button>
                 </div>
 
                 <div class="answer-item">
                     <input type="radio" name="correctAnswer1" class="answer-radio" value="2">
                     <span class="answer-label">Đáp án:</span>
-                    <input type="text" class="answer-input" placeholder="Nhập �đáp án">
+                    <input type="text" class="answer-input" placeholder="Nhập đáp án">
                     <button class="delete-answer-btn">✖</button>
                 </div>
             </div>
@@ -156,7 +156,7 @@
             <div class="preview-title" id="previewTitle">Tên bài quiz</div>
             <div class="preview-info-grid">
                 <div class="preview-info-item">
-                    <span class="preview-info-label">Chủ �đề:</span>
+                    <span class="preview-info-label">Chủ đề:</span>
                     <span class="preview-info-value" id="previewSubject">-</span>
                 </div>
                 <div class="preview-info-item">
@@ -190,7 +190,7 @@
             <!-- Questions will be loaded here -->
         </div>
 
-        <button class="preview-submit-btn" onclick="submitQuiz()">Lưu �đề thi</button>
+        <button class="preview-submit-btn" onclick="submitQuiz()">Lưu đề thi</button>
     </div>
 
 </div>
@@ -198,7 +198,7 @@
 <!-- Modal xác nhận lưu -->
 <div class="save-modal-overlay" id="saveModalOverlay">
     <div class="save-modal">
-        <div class="save-modal-title">Lưu và hoàn thành �đề thi này nhé?</div>
+        <div class="save-modal-title">Lưu và hoàn thành đề thi này nhé?</div>
         <div class="save-modal-buttons">
             <button class="save-modal-btn confirm" onclick="confirmSaveQuiz()">Đồng ý</button>
             <button class="save-modal-btn cancel" onclick="closeSaveModal()">Quay lại</button>

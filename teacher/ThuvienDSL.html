@@ -6,7 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-<title>Thư viện - Danh sách �đã lưu</title>
+<title>Thư viện - Danh sách đã lưu</title>
 <link rel="stylesheet" href="../css/style.css">
 
 <link rel="stylesheet" href="ThuvienDSL.page.css">
@@ -26,9 +26,9 @@
     <span class="nav-item" onclick="goClass()">Lớp học</span>
 
     <div class="nav-item active" id="libraryBtn" onclick="toggleLibrary(event)">
-      Thư viện 📚�
+      Thư viện 📚
       <div class="dropdown-menu" id="dropdownMenu">
-        <div class="dropdown-item" style="background:#f4f6fb;" onclick="openPage('library_saved')">Danh sách quiz �đã lưu</div>
+        <div class="dropdown-item" style="background:#f4f6fb;" onclick="openPage('library_saved')">Danh sách quiz đã lưu</div>
         <div class="dropdown-item" onclick="openPage('library_history')">Lịch sử làm bài</div>
       </div>
     </div>
@@ -48,13 +48,13 @@
 <div class="library-container">
   <div class="library-header">
     <div class="count-badge" id="quizCount">10</div>
-    <h2>Danh sách bài tập �đã lưu</h2>
+    <h2>Danh sách bài tập đã lưu</h2>
   </div>
 
   <div class="quiz-card" data-id="2">
     <div class="quiz-number">2</div>
     <div class="quiz-info">
-      <p class="quiz-title">�ôn tập từ vựng - School</p>
+      <p class="quiz-title">ôn tập từ vựng - School</p>
     </div>
     <div class="quiz-actions">
       <button class="icon-btn compare" title="Làm bài" onclick="doQuiz()"></button>
@@ -66,7 +66,7 @@
   <div class="quiz-card" data-id="1">
     <div class="quiz-number">1</div>
     <div class="quiz-info">
-      <p class="quiz-title">�ôn tập từ vựng - Home</p>
+      <p class="quiz-title">ôn tập từ vựng - Home</p>
     </div>
     <div class="quiz-actions">
       <button class="icon-btn compare" title="Làm bài"></button>
@@ -80,7 +80,7 @@
 <!-- Modal xác nhận xóa -->
 <div class="modal-overlay" id="confirmDeleteModal">
   <div class="modal-content">
-    <p>Bạn muốn xóa �đề thi này?</p>
+    <p>Bạn muốn xóa đề thi này?</p>
     <div class="modal-actions">
       <button class="btn-confirm" id="confirmDeleteBtn">Đồng ý</button>
       <button class="btn-cancel" onclick="hideDeleteModal()">Quay lại</button>

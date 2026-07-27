@@ -1,7 +1,7 @@
-// Biáº¿n lÆ°u tháº» card Ä‘ang muá»‘n xóa
+// Biến lưu thẻ card đang muốn xóa
   let quizCardToDelete = null;
 
-  // ==================== MODAL XÃ“A ====================
+  // ==================== MODAL XÓA ====================
   function showDeleteModal(btn) {
     quizCardToDelete = btn.closest('.quiz-card');
     document.getElementById('confirmDeleteModal').classList.add('show');
@@ -23,7 +23,7 @@
     if (quizCardToDelete) {
       quizCardToDelete.remove();
 
-      // Cáº­p nháº­t sá»‘ lượng
+      // Cập nhật số lượng
       const count = document.querySelectorAll('.quiz-card').length;
       document.getElementById('quizCount').textContent = count;
 
@@ -32,7 +32,7 @@
     }
   });
 
-  // Cáº­p nháº­t sá»‘ lÆ°á»£ng ban Ä‘ầu
+  // Cập nhật số lượng ban đầu
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('quizCount').textContent = document.querySelectorAll('.quiz-card').length;
   });
